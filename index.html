@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adaptive Content — Publitas</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --navy:#1B3D6E;
+  --navy2:#234b85;
+  --cyan:#29ABE2;
+  --cyan-l:#E8F4FB;
+  --cyan-m:#b3dff5;
+  --white:#ffffff;
+  --muted:#5a7a9e;
+  --border:#d0e6f4;
+  --bg:#f0f7fc;
+  --text:#1B3D6E;
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  padding:0;
+}
+
+/* NAV */
+nav{
+  background:var(--navy);
+  padding:0 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  height:60px;position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 20px rgba(27,61,110,0.25);
+}
+.logo{font-size:20px;font-weight:900;color:#fff;letter-spacing:-0.5px;}
+.logo span{color:var(--cyan);}
+.nav-tabs{display:flex;gap:4px;}
+.nav-tab{
+  padding:7px 18px;border-radius:40px;border:none;
+  background:transparent;cursor:pointer;
+  font-size:13px;font-weight:700;color:var(--cyan-m);
+  font-family:'Nunito',sans-serif;transition:all 0.18s;
+}
+.nav-tab.on,.nav-tab:hover{background:rgba(41,171,226,0.15);color:#fff;}
+.nav-tab.on{background:rgba(41,171,226,0.25);}
+
+/* HERO */
+.hero{
+  background:var(--navy);
+  padding:4rem 2rem 3.5rem;
+  text-align:center;
+}
+.hero-label{
+  display:inline-block;
+  background:rgba(41,171,226,0.2);
+  color:var(--cyan);border-radius:40px;
+  padding:5px 18px;font-size:12px;font-weight:800;
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.25rem;
+}
+.hero h1{
+  font-size:clamp(2rem,5vw,3.25rem);font-weight:900;
+  color:#fff;line-height:1.1;margin-bottom:1rem;letter-spacing:-1px;
+}
+.hero h1 span{color:var(--cyan);}
+.hero p{
+  font-size:clamp(14px,2vw,17px);color:var(--cyan-m);
+  max-width:560px;margin:0 auto;line-height:1.65;font-weight:600;
+}
+.hero-wave{
+  width:100%;overflow:hidden;line-height:0;margin-top:-1px;
+}
+.hero-wave svg{display:block;width:100%;}
+
+/* MAIN CONTENT */
+main{max-width:960px;margin:0 auto;padding:2.5rem 1.5rem 4rem;}
+
+/* SECTION HEADERS */
+.sec-header{margin-bottom:1.75rem;}
+.sec-eyebrow{
+  font-size:11px;font-weight:800;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:6px;
+}
+.sec-title{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-0.5px;}
+.sec-sub{font-size:14px;color:var(--muted);margin-top:4px;font-weight:600;line-height:1.5;}
+
+/* PANES */
+.pane{display:none;}
+.pane.on{display:block;}
+
+/* ROLE FILTER */
+.role-bar{
+  display:flex;align-items:center;gap:8px;
+  margin-bottom:1.5rem;flex-wrap:wrap;
+}
+.role-bar label{font-size:13px;font-weight:700;color:var(--muted);}
+.rbtn{
+  padding:6px 16px;border-radius:40px;
+  border:2px solid var(--border);background:#fff;cursor:pointer;
+  font-size:13px;font-weight:700;color:var(--muted);
+  font-family:'Nunito',sans-serif;transition:all 0.15s;
+}
+.rbtn.on{background:var(--cyan);color:#fff;border-color:var(--cyan);}
+.rbtn:not(.on):hover{border-color:var(--cyan);color:var(--navy);}
+
+/* COMPARISON GRID */
+.cmp-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;}
+@media(max-width:640px){.cmp-grid{grid-template-columns:1fr;}}
+
+.cmp-card{
+  background:#fff;border-radius:16px;
+  border:2px solid var(--border);
+  padding:1.4rem 1.2rem;
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.cmp-card:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(27,61,110,0.1);}
+.cmp-card.star{
+  border-color:var(--cyan);
+  box-shadow:0 4px 24px rgba(41,171,226,0.18);
+}
+.star-pill{
+  display:inline-block;font-size:11px;font-weight:800;
+  background:var(--cyan);color:#fff;
+  padding:3px 14px;border-radius:40px;margin-bottom:12px;
+  letter-spacing:0.06em;text-transform:uppercase;
+}
+.cmp-title{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:4px;}
+.cmp-desc{font-size:12px;color:var(--muted);margin-bottom:1rem;line-height:1.5;font-weight:600;}
+.divider{height:1px;background:var(--border);margin-bottom:10px;}
+
+.trait{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:12.5px;font-weight:600;color:var(--muted);
+  padding:5px 0;line-height:1.45;
+  border-top:1px solid var(--border);
+  transition:color 0.15s;
+}
+.trait:first-of-type{border-top:none;}
+.trait.lit{color:var(--navy);font-weight:700;}
+.dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:3px;}
+.dg{background:#22c78a;}
+.da{background:#f5a623;}
+.dr{background:#e84040;}
+
+/* SCENARIO PANE */
+.scenario-switcher{
+  display:flex;gap:10px;margin-bottom:1.5rem;flex-wrap:wrap;
+}
+.scn-btn{
+  padding:9px 18px;border-radius:12px;
+  border:2px solid var(--border);background:#fff;cursor:pointer;
+  font-size:13px;font-weight:700;color:var(--muted);
+  font-family:'Nunito',sans-serif;transition:all 0.18s;
+  text-align:left;line-height:1.3;
+}
+.scn-btn .scn-emoji{font-size:18px;display:block;margin-bottom:3px;}
+.scn-btn.on{
+  border-color:var(--cyan);
+  background:var(--cyan-l);color:var(--navy);
+}
+.scn-btn:not(.on):hover{border-color:var(--cyan-m);color:var(--navy);}
+
+.setup-card{
+  background:var(--navy);border-radius:14px;
+  padding:1.5rem 1.75rem;margin-bottom:1.5rem;
+}
+.setup-card p{font-size:14px;color:var(--cyan-m);line-height:1.7;font-weight:600;}
+.setup-card strong{color:#fff;}
+.setup-card .setup-label{
+  font-size:11px;font-weight:800;letter-spacing:0.1em;
+  text-transform:uppercase;color:var(--cyan);margin-bottom:8px;
+}
+
+.ctrl-row{
+  display:flex;align-items:center;gap:12px;margin-bottom:1.75rem;
+}
+.pbar{
+  flex:1;height:6px;background:var(--border);
+  border-radius:3px;overflow:hidden;
+}
+.pfill{
+  height:100%;background:var(--cyan);
+  border-radius:3px;transition:width 0.4s ease;
+}
+.cbtn{
+  padding:9px 22px;border-radius:40px;
+  border:2px solid var(--border);background:#fff;cursor:pointer;
+  font-size:13px;font-weight:800;color:var(--navy);
+  font-family:'Nunito',sans-serif;transition:all 0.15s;white-space:nowrap;
+}
+.cbtn:hover:not(:disabled){background:var(--cyan-l);border-color:var(--cyan);}
+.cbtn:disabled{opacity:0.35;cursor:default;}
+.cbtn.cta{background:var(--cyan);color:#fff;border-color:var(--cyan);}
+.cbtn.cta:hover:not(:disabled){background:#1d9ad0;border-color:#1d9ad0;}
+
+/* TIMELINE */
+.tl-step{
+  display:flex;gap:16px;
+  opacity:0.25;transition:opacity 0.3s;
+  pointer-events:none;
+}
+.tl-step.vis{opacity:1;pointer-events:auto;}
+
+.tl-left{display:flex;flex-direction:column;align-items:center;flex-shrink:0;}
+.tl-num{
+  width:36px;height:36px;border-radius:50%;
+  background:var(--border);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;font-weight:900;flex-shrink:0;
+  transition:all 0.3s;border:2px solid transparent;
+}
+.tl-num.done{background:var(--cyan);color:#fff;border-color:var(--cyan);}
+.tl-num.active{
+  background:var(--navy);color:#fff;
+  border-color:var(--cyan);
+  box-shadow:0 0 0 5px rgba(41,171,226,0.2);
+}
+.tl-line{
+  width:2px;flex:1;min-height:24px;
+  background:var(--border);margin:4px 0;
+  transition:background 0.4s;
+}
+.tl-line.done{background:var(--cyan);}
+
+.tl-body{padding-bottom:1.75rem;flex:1;}
+.tl-time{
+  font-size:11px;font-weight:800;color:var(--cyan);
+  letter-spacing:0.1em;text-transform:uppercase;margin-bottom:3px;
+}
+.tl-title{font-size:16px;font-weight:900;color:var(--navy);margin-bottom:5px;}
+.tl-desc{font-size:13px;color:var(--muted);line-height:1.65;font-weight:600;}
+
+.callout{
+  margin-top:12px;
+  background:var(--cyan-l);
+  border-left:3px solid var(--cyan);
+  border-radius:0 10px 10px 0;
+  padding:12px 16px;
+  font-size:13px;color:var(--text);
+  line-height:1.6;font-weight:600;
+}
+.callout strong{color:var(--navy);font-weight:800;}
+
+.win-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--navy);color:var(--cyan);
+  border-radius:40px;padding:5px 16px;
+  font-size:13px;font-weight:800;margin-top:10px;
+  letter-spacing:0.03em;
+}
+
+/* FOOTER */
+footer{
+  background:var(--navy);
+  text-align:center;padding:2rem;
+  font-size:13px;color:var(--cyan-m);font-weight:600;
+}
+footer a{color:var(--cyan);text-decoration:none;}
+footer a:hover{text-decoration:underline;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">publi<span>tas</span></div>
+  <div class="nav-tabs">
+    <button class="nav-tab on" onclick="showPane('cmp',this)">Why Adaptive Content</button>
+    <button class="nav-tab" onclick="showPane('scn',this)">See it in action</button>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-label">Adaptive Content</div>
+  <h1>Create. Adapt. <span>Launch.</span></h1>
+  <p>Real-time campaign activation without developers, ticket queues, or next-quarter timelines.</p>
+  <div class="hero-wave">
+    <svg viewBox="0 0 1440 48" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,48 L0,24 Q360,0 720,24 Q1080,48 1440,24 L1440,48 Z" fill="#f0f7fc"/>
+    </svg>
+  </div>
+</div>
+
+<main>
+
+  <!-- COMPARISON PANE -->
+  <div class="pane on" id="pane-cmp">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Feature comparison</div>
+      <div class="sec-title">What makes it different</div>
+      <div class="sec-sub">Filter by role to highlight what matters most in your conversation.</div>
+    </div>
+
+    <div class="role-bar">
+      <label>Show what matters to:</label>
+      <button class="rbtn on" onclick="setRole('all',this)">Everyone</button>
+      <button class="rbtn" onclick="setRole('marketer',this)">Marketers</button>
+      <button class="rbtn" onclick="setRole('dev',this)">Dev teams</button>
+    </div>
+
+    <div class="cmp-grid">
+      <div class="cmp-card">
+        <div class="cmp-title">Design software</div>
+        <p class="cmp-desc">Export-and-upload workflow. Print-first tools brought to the web.</p>
+        <div class="divider"></div>
+        <div class="trait" data-r="marketer"><span class="dot da"></span>Needs an export + upload cycle for every change</div>
+        <div class="trait" data-r="dev"><span class="dot dg"></span>No developer involvement needed</div>
+        <div class="trait" data-r="all"><span class="dot da"></span>One fixed format — no responsive behaviour</div>
+        <div class="trait" data-r="all"><span class="dot dr"></span>No live product feed connection</div>
+        <div class="trait" data-r="marketer"><span class="dot dr"></span>Can't react to market moves same day</div>
+        <div class="trait" data-r="all"><span class="dot da"></span>Mobile is manual and error-prone</div>
+      </div>
+
+      <div class="cmp-card star">
+        <div class="star-pill">Adaptive Content</div>
+        <div class="cmp-title">Publitas Adaptive Content</div>
+        <p class="cmp-desc">Built for web. No-code, live feed, fully responsive by default.</p>
+        <div class="divider"></div>
+        <div class="trait" data-r="marketer"><span class="dot dg"></span>Publish in minutes — no handoffs, no waiting</div>
+        <div class="trait" data-r="dev"><span class="dot dg"></span>Zero developer dependency, ever</div>
+        <div class="trait" data-r="all"><span class="dot dg"></span>Auto-adapts to desktop, tablet, and mobile</div>
+        <div class="trait" data-r="all"><span class="dot dg"></span>Live product feed — prices always current</div>
+        <div class="trait" data-r="marketer"><span class="dot dg"></span>React to competitor moves the same day</div>
+        <div class="trait" data-r="all"><span class="dot dg"></span>Brand kit applied globally, every time</div>
+      </div>
+
+      <div class="cmp-card">
+        <div class="cmp-title">PDF upload</div>
+        <p class="cmp-desc">Upload a print PDF as a flipbook. Fast start, hard ceiling.</p>
+        <div class="divider"></div>
+        <div class="trait" data-r="marketer"><span class="dot da"></span>Re-upload required for any content change</div>
+        <div class="trait" data-r="dev"><span class="dot dg"></span>No developer involvement needed</div>
+        <div class="trait" data-r="all"><span class="dot dr"></span>Fixed pages — not web-native</div>
+        <div class="trait" data-r="all"><span class="dot dr"></span>No dynamic or interactive elements</div>
+        <div class="trait" data-r="marketer"><span class="dot dr"></span>No real-time market responsiveness</div>
+        <div class="trait" data-r="all"><span class="dot da"></span>Mobile experience often degraded</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCENARIO PANE -->
+  <div class="pane" id="pane-scn">
+    <div class="sec-header">
+      <div class="sec-eyebrow">Live scenarios</div>
+      <div class="sec-title">See it in action</div>
+      <div class="sec-sub">Pick a real-world situation and step through how a marketer handles it with Adaptive Content.</div>
+    </div>
+
+    <div class="scenario-switcher">
+      <button class="scn-btn on" onclick="loadScenario(0,this)">
+        <span class="scn-emoji">🖤</span>Black Friday<br>price response
+      </button>
+      <button class="scn-btn" onclick="loadScenario(1,this)">
+        <span class="scn-emoji">🍂</span>New season<br>lookbook launch
+      </button>
+      <button class="scn-btn" onclick="loadScenario(2,this)">
+        <span class="scn-emoji">⚡</span>Last-minute<br>flash promotion
+      </button>
+    </div>
+
+    <div class="setup-card" id="setup-card">
+      <div class="setup-label" id="setup-label">The situation</div>
+      <p id="setup-text"></p>
+    </div>
+
+    <div class="ctrl-row">
+      <button class="cbtn" id="btn-prev" onclick="back()" disabled>← Back</button>
+      <div class="pbar"><div class="pfill" id="pfill"></div></div>
+      <button class="cbtn cta" id="btn-next" onclick="fwd()">Next →</button>
+    </div>
+
+    <div id="tl-container"></div>
+  </div>
+
+</main>
+
+<footer>
+  <div style="margin-bottom:6px;">
+    <strong style="color:#fff;">publitas</strong> — Adaptive Content
+  </div>
+  Built for CSMs · <a href="https://publitas.com" target="_blank">publitas.com</a>
+</footer>
+
+<script>
+var scenarios = [
+  {
+    label:"Black Friday · Price response",
+    situation:"<strong>6pm, the night before Black Friday.</strong> A competitor just cut prices on your top 10 products. Your marketing lead needs a fully responsive campaign live tonight — without touching a developer, filing a ticket, or waiting until morning.",
+    steps:[
+      {time:"6:02pm · 2 min in",title:"Open Adaptive Content editor",desc:"No Jira ticket. No Slack to engineering. Log into Publitas, hit Create → Adaptive Content. You're in.",callout:null},
+      {time:"6:06pm · 6 min in",title:"Pick a seasonal template",desc:"Select a pre-built Black Friday layout. Brand kit auto-applies — fonts, colours, spacing. Not starting from zero.",callout:"<strong>Template selected:</strong> Black Friday Sale — product grid with urgency banner. Brand colours applied automatically."},
+      {time:"6:14pm · 14 min in",title:"Add products — feed does the rest",desc:"Drop in a product grid. Titles, prices, images, and links pull live from your feed. Any feed update reflects instantly — no manual editing.",callout:"<strong>10 products added.</strong> Live prices already undercut the competitor by 5–12%. Feed will keep them current all weekend."},
+      {time:"6:21pm · 21 min in",title:"Adjust for tablet and mobile",desc:"Switch to tablet view — changes cascade to mobile automatically. One small tweak to the hero section. Done.",callout:null},
+      {time:"6:29pm · 29 min in",title:"Publish",desc:"Fully responsive campaign live across all devices. No developer. No overnight wait. No sprint ticket.",callout:"<strong>Campaign live.</strong> 29 minutes from first login to published — responsive on every device. Your competitor needed a 3-day turnaround and a sprint ticket.<br><span class='win-badge'>29 min &nbsp;vs&nbsp; 3 days</span>"}
+    ]
+  },
+  {
+    label:"New season lookbook launch",
+    situation:"<strong>The autumn collection drops in 48 hours.</strong> The lookbook is ready in brand assets but the web team is tied up. The marketing manager needs it live as a shoppable, mobile-first experience — without waiting in anyone's queue.",
+    steps:[
+      {time:"Day 1 · 10 min in",title:"Create from template",desc:"Open Adaptive Content, select the Lookbook & Seasonal template. Brand fonts, colour palette, and spacing load automatically from the brand kit.",callout:null},
+      {time:"Day 1 · 25 min in",title:"Build the hero section",desc:"Add a full-width hero image from brand assets. Title, subtitle, and CTA button added — linked text connects directly to the product feed.",callout:"<strong>Hero live:</strong> 'The New Season — selected styles, latest drops, curated edits.' Desktop layout complete."},
+      {time:"Day 1 · 40 min in",title:"Connect the product grid",desc:"Drop in product carousels for each category — outerwear, knitwear, accessories. Images, titles, and prices pull automatically from the feed.",callout:"<strong>3 carousels added.</strong> 24 products, fully shoppable. Prices and stock will stay live throughout the season."},
+      {time:"Day 1 · 55 min in",title:"Optimise for mobile",desc:"Switch to tablet view — cascade to mobile. Adjust hero image crop for portrait. Check product grid spacing. Done.",callout:null},
+      {time:"Day 2 · On schedule",title:"Publish ahead of drop",desc:"Lookbook live 24 hours before the collection drops. Shareable URL sent to CRM, social, and email teams.",callout:"<strong>Delivered on time.</strong> No dev involvement. No agency brief. Fully shoppable and responsive.<br><span class='win-badge'>48hr turnaround · zero dev time</span>"}
+    ]
+  },
+  {
+    label:"Last-minute flash promotion",
+    situation:"<strong>It's 2pm on a Tuesday.</strong> The commercial team just agreed a 24-hour flash sale with a supplier — 20% off selected kitchen appliances, starting at 6pm today. Marketing has 4 hours to get something live.",
+    steps:[
+      {time:"2:05pm · 5 min in",title:"Open editor, name the campaign",desc:"Create → Adaptive Content. Name the layout 'flash-kitchen-may' — this becomes part of the URL. Blank canvas ready.",callout:null},
+      {time:"2:15pm · 15 min in",title:"Build a fast layout from saved sections",desc:"Pull a previously saved 'Sale banner + product grid' section from the Saved Sections library. Structure in place immediately — no rebuild from scratch.",callout:"<strong>Saved sections used:</strong> urgency banner, 2-column product grid, CTA footer. Consistent with last campaign's layout."},
+      {time:"2:30pm · 30 min in",title:"Filter feed to sale products",desc:"Product grid connected to feed. Filter applied to show only the 12 appliances in the promotion. Prices, images, and links populate automatically.",callout:"<strong>12 products live in the layout.</strong> Discount prices already reflected in the feed. No manual price entry."},
+      {time:"2:45pm · 45 min in",title:"Mobile check and countdown banner",desc:"Quick mobile review — grid collapses cleanly. Countdown banner added to hero: 'Ends midnight tonight.' Internal scroll-link added from banner to grid.",callout:null},
+      {time:"3:00pm · 1 hour total",title:"Scheduled publish at 6pm",desc:"Campaign set to go live at 6pm automatically. URL shared with CRM and social in advance. Marketer is back to their other work by 3pm.",callout:"<strong>Done by 3pm.</strong> Campaign publishes automatically at 6pm. Total active time: under 1 hour.<br><span class='win-badge'>1 hr build · zero dev · auto-publish</span>"}
+    ]
+  }
+];
+
+var curScenario=0, curStep=0;
+
+function showPane(id,btn){
+  document.querySelectorAll('.pane').forEach(function(p){p.classList.remove('on');});
+  document.getElementById('pane-'+id).classList.add('on');
+  document.querySelectorAll('.nav-tab').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+}
+
+function setRole(r,btn){
+  document.querySelectorAll('.rbtn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  document.querySelectorAll('.trait').forEach(function(t){
+    var tr=t.getAttribute('data-r');
+    var show=r==='all'||tr===r||tr==='all';
+    t.style.display=show?'flex':'none';
+    t.classList.toggle('lit',r!=='all'&&tr===r);
+  });
+}
+
+function loadScenario(idx,btn){
+  curScenario=idx;curStep=0;
+  document.querySelectorAll('.scn-btn').forEach(function(b){b.classList.remove('on');});
+  btn.classList.add('on');
+  var s=scenarios[idx];
+  document.getElementById('setup-label').textContent=s.label;
+  document.getElementById('setup-text').innerHTML=s.situation;
+  renderTimeline();
+  renderControls();
+}
+
+function renderTimeline(){
+  var s=scenarios[curScenario];
+  var html='';
+  s.steps.forEach(function(step,i){
+    var isLast=i===s.steps.length-1;
+    var numClass=i<curStep?'done':i===curStep?'active':'';
+    var lineClass=i<curStep?'done':'';
+    var stepClass=i<=curStep?'vis':'';
+    var calloutHtml=step.callout&&i<=curStep?'<div class="callout">'+step.callout+'</div>':'';
+    var lineHtml=!isLast?'<div class="tl-line '+lineClass+'" id="l'+i+'"></div>':'';
+    html+='<div class="tl-step '+stepClass+'" id="s'+i+'">';
+    html+='<div class="tl-left"><div class="tl-num '+numClass+'" id="n'+i+'">'+(i<curStep?'✓':(i+1))+'</div>'+lineHtml+'</div>';
+    html+='<div class="tl-body"><div class="tl-time">'+step.time+'</div><div class="tl-title">'+step.title+'</div><div class="tl-desc">'+step.desc+'</div>'+calloutHtml+'</div>';
+    html+='</div>';
+  });
+  document.getElementById('tl-container').innerHTML=html;
+}
+
+function renderControls(){
+  var tot=scenarios[curScenario].steps.length;
+  var pct=Math.round(((curStep+1)/tot)*100);
+  document.getElementById('pfill').style.width=pct+'%';
+  document.getElementById('btn-prev').disabled=curStep<=0;
+  var nb=document.getElementById('btn-next');
+  nb.disabled=curStep>=tot-1;
+  nb.textContent=curStep>=tot-1?'✓ Done':'Next →';
+}
+
+function fwd(){var tot=scenarios[curScenario].steps.length;if(curStep<tot-1){curStep++;renderTimeline();renderControls();}}
+function back(){if(curStep>0){curStep--;renderTimeline();renderControls();}}
+
+// init scenario
+loadScenario(0, document.querySelector('.scn-btn'));
+</script>
+</body>
+</html>
